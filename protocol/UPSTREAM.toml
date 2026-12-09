@@ -1,4 +1,4 @@
 repo = "obsproject/obs-websocket"
-tag = "5.7.4"
-commit = "1ef34bf48110c2a18184e50e41cd0b1a855e2147"
+tag = "5.7.6"
+commit = "e28f84975984340e84fc4879cfc05741cc0afde1"
 protocol_path = "docs/generated/protocol.json"
