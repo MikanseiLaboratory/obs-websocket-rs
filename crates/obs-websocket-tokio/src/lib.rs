@@ -182,6 +182,7 @@ fn client_request(
 }
 
 #[cfg(feature = "rustls")]
+#[allow(deprecated)] // ring is the provider enabled by this crate's features
 fn ensure_crypto_provider() {
     let _ = rustls::crypto::ring::default_provider().install_default();
 }

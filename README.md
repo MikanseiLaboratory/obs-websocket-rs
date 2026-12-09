@@ -1,6 +1,6 @@
 # obs-websocket-rs
 
-Rust client for [OBS WebSocket](https://github.com/obsproject/obs-websocket) v5 (vendored protocol 5.7.4).
+Rust client for [OBS WebSocket](https://github.com/obsproject/obs-websocket) v5 (vendored protocol 5.7.6).
 
 `obs-websocket-core` is a Sans I/O session (`no_std` + `alloc`): messages, authentication, and request tracking, with no socket. `obs-websocket` is a stateful client on tokio. Typed requests, raw op-6 requests, and op-8 batches share that one session. Transports live in `obs-websocket-tokio` (`ws` / `wss`) and `obs-websocket-embassy` (`embassy-net`).
 
