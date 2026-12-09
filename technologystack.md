@@ -63,7 +63,7 @@ Cargo.lock は MSRV 1.85 を保つため、推移的依存を次に固定して�
 
 ## プロトコル
 
-- OBS WebSocket v5（obs-websocket 5.7.4 の `docs/generated/protocol.json`）
+- OBS WebSocket v5（obs-websocket 5.7.6 の `docs/generated/protocol.json`）
 - 型付き API は `cargo xtask codegen` で生成する
 - Object 型の具体化は `protocol/overrides.toml`
 

@@ -32,6 +32,7 @@ fn select_subprotocol(
 }
 
 #[tokio::test]
+#[allow(deprecated)] // ring is the provider enabled by this crate's features
 async fn connects_over_wss_with_a_test_certificate() {
     let _ = rustls::crypto::ring::default_provider().install_default();
     let mut params = CertificateParams::new(Vec::<String>::new()).unwrap();
