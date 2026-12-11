@@ -11,6 +11,7 @@
 extern crate alloc;
 
 pub mod auth;
+pub mod blend_mode;
 pub mod codec;
 pub mod protocol;
 pub mod raw;
@@ -21,6 +22,7 @@ pub mod session;
 pub mod generated;
 
 pub use auth::authentication_string;
+pub use blend_mode::BlendMode;
 pub use codec::{Codec, CodecError, JsonCodec};
 pub use generated::enums::{
     EventSubscription, ObsMediaInputAction, ObsOutputState, RequestBatchExecutionType,

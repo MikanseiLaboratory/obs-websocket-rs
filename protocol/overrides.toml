@@ -76,7 +76,7 @@ fields = [
   { name = "sceneItemEnabled", ty = "bool", doc = "Whether the item is visible." },
   { name = "sceneItemLocked", ty = "bool", doc = "Whether the item is locked." },
   { name = "sceneItemTransform", ty = "SceneItemTransform", doc = "Transform and crop." },
-  { name = "sceneItemBlendMode", ty = "i64", doc = "Blending mode (`obs_blending_type`)." },
+  { name = "sceneItemBlendMode", ty = "crate::blend_mode::BlendMode", doc = "Blend mode: the enum name on OBS 30, the numeric value on older builds." },
   { name = "sourceName", ty = "String", doc = "Name of the underlying source." },
   { name = "sourceUuid", ty = "String", doc = "UUID of the underlying source." },
   { name = "sourceType", ty = "i64", doc = "Source type (`obs_source_type`)." },
