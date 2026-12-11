@@ -12,7 +12,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
@@ -21,10 +21,10 @@ repository = "https://github.com/MikanseiLaboratory/obs-websocket-rs"
 description = "OBS WebSocket v5 client with a Sans I/O core"
 
 [workspace.dependencies]
-obs-websocket-core = { path = "crates/obs-websocket-core", version = "0.1.0" }
-obs-websocket-io = { path = "crates/obs-websocket-io", version = "0.1.0" }
-obs-websocket-tokio = { path = "crates/obs-websocket-tokio", version = "0.1.0" }
-obs-websocket-mock = { path = "crates/obs-websocket-mock", version = "0.1.0" }
+obs-websocket-core = { path = "crates/obs-websocket-core", version = "0.2.0" }
+obs-websocket-io = { path = "crates/obs-websocket-io", version = "0.2.0" }
+obs-websocket-tokio = { path = "crates/obs-websocket-tokio", version = "0.2.0" }
+obs-websocket-mock = { path = "crates/obs-websocket-mock", version = "0.2.0" }
 serde = { version = "1.0", default-features = false }
 serde_json = { version = "1.0", default-features = false }
 sha2 = { version = "0.10.8", default-features = false }

@@ -1583,7 +1583,7 @@ dependencies = [
 
 [[package]]
 name = "obs-websocket"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "futures-util",
@@ -1599,7 +1599,7 @@ dependencies = [
 
 [[package]]
 name = "obs-websocket-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "bitflags 2.13.2",
@@ -1612,7 +1612,7 @@ dependencies = [
 
 [[package]]
 name = "obs-websocket-embassy"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "critical-section",
  "embassy-net",
@@ -1628,7 +1628,7 @@ dependencies = [
 
 [[package]]
 name = "obs-websocket-io"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "futures-executor",
  "futures-util",
@@ -1638,7 +1638,7 @@ dependencies = [
 
 [[package]]
 name = "obs-websocket-mock"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "futures-util",
  "obs-websocket-core",
@@ -1650,7 +1650,7 @@ dependencies = [
 
 [[package]]
 name = "obs-websocket-tokio"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "futures-util",
  "obs-websocket-core",
@@ -2866,7 +2866,7 @@ dependencies = [
 
 [[package]]
 name = "w5500-evb-pico"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cortex-m",
  "cortex-m-rt",
@@ -3076,7 +3076,7 @@ checksum = "1e9df38ee2d2c3c5948ea468a8406ff0db0b29ae1ffde1bcf20ef305bcc95c51"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
