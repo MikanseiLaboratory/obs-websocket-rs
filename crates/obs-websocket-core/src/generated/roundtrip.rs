@@ -121,7 +121,7 @@ fn sample_scene_item() -> SceneItem {
         scene_item_enabled: false,
         scene_item_locked: false,
         scene_item_transform: sample_scene_item_transform(),
-        scene_item_blend_mode: compile_error!("no sample for crate::blend_mode::BlendMode"),
+        scene_item_blend_mode: crate::blend_mode::BlendMode::Number(0),
         source_name: "sample".to_string(),
         source_uuid: "sample".to_string(),
         source_type: 0,
