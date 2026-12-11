@@ -68,6 +68,23 @@ fields = [
 ]
 
 [[struct]]
+name = "SceneItem"
+doc = "A scene item as returned by GetSceneItemList."
+fields = [
+  { name = "sceneItemId", ty = "i64", doc = "Numeric id of the scene item." },
+  { name = "sceneItemIndex", ty = "i64", doc = "Order index within the scene." },
+  { name = "sceneItemEnabled", ty = "bool", doc = "Whether the item is visible." },
+  { name = "sceneItemLocked", ty = "bool", doc = "Whether the item is locked." },
+  { name = "sceneItemTransform", ty = "SceneItemTransform", doc = "Transform and crop." },
+  { name = "sceneItemBlendMode", ty = "crate::blend_mode::BlendMode", doc = "Blend mode: the enum name on OBS 30, the numeric value on older builds." },
+  { name = "sourceName", ty = "String", doc = "Name of the underlying source." },
+  { name = "sourceUuid", ty = "String", doc = "UUID of the underlying source." },
+  { name = "sourceType", ty = "i64", doc = "Source type (`obs_source_type`)." },
+  { name = "inputKind", ty = "Option<String>", doc = "Input kind. Null when the source is not an input." },
+  { name = "isGroup", ty = "Option<bool>", doc = "Whether the source is a group. Null when it is not a scene." },
+]
+
+[[struct]]
 name = "SceneItemIndex"
 doc = "Id and index pair emitted by SceneItemListReindexed."
 fields = [
