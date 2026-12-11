@@ -11,8 +11,8 @@
 extern crate alloc;
 
 pub mod auth;
-pub mod enum_or_number;
 pub mod codec;
+pub mod enum_or_number;
 pub mod protocol;
 pub mod raw;
 pub mod request;
@@ -22,8 +22,8 @@ pub mod session;
 pub mod generated;
 
 pub use auth::authentication_string;
-pub use enum_or_number::EnumOrNumber;
 pub use codec::{Codec, CodecError, JsonCodec};
+pub use enum_or_number::EnumOrNumber;
 pub use generated::enums::{
     EventSubscription, ObsMediaInputAction, ObsOutputState, RequestBatchExecutionType,
     RequestStatus, WebSocketCloseCode, WebSocketOpCode,
