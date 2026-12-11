@@ -424,7 +424,7 @@ pub struct SceneItem {
     pub scene_item_transform: SceneItemTransform,
     /// Blending mode (`obs_blending_type`).
     #[serde(rename = "sceneItemBlendMode")]
-    pub scene_item_blend_mode: crate::blend_mode::BlendMode,
+    pub scene_item_blend_mode: i64,
     /// Name of the underlying source.
     #[serde(rename = "sourceName")]
     pub source_name: String,
@@ -451,7 +451,7 @@ impl SceneItem {
         scene_item_enabled: bool,
         scene_item_locked: bool,
         scene_item_transform: SceneItemTransform,
-        scene_item_blend_mode: crate::blend_mode::BlendMode,
+        scene_item_blend_mode: i64,
         source_name: impl Into<String>,
         source_uuid: impl Into<String>,
         source_type: i64,
@@ -1043,5 +1043,86 @@ impl InputVolumeMeter {
             input_uuid: input_uuid.into(),
             input_levels_mul: input_levels_mul,
         }
+    }
+}
+
+/// One item inside a scene, as returned by GetSceneItemList.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SceneItem {
+    /// Numeric id of the scene item.
+    #[serde(rename = "sceneItemId")]
+    pub scene_item_id: i64,
+    /// Order index within the scene.
+    #[serde(rename = "sceneItemIndex")]
+    pub scene_item_index: i64,
+    /// Whether the item is visible.
+    #[serde(rename = "sceneItemEnabled")]
+    pub scene_item_enabled: bool,
+    /// Whether the item is locked.
+    #[serde(rename = "sceneItemLocked")]
+    pub scene_item_locked: bool,
+    /// Transform and crop.
+    #[serde(rename = "sceneItemTransform")]
+    pub scene_item_transform: SceneItemTransform,
+    /// Blend mode: the enum name on OBS 30, the numeric value on older builds.
+    #[serde(rename = "sceneItemBlendMode")]
+    pub scene_item_blend_mode: crate::blend_mode::BlendMode,
+    /// Name of the underlying source.
+    #[serde(rename = "sourceName")]
+    pub source_name: String,
+    /// UUID of the underlying source.
+    #[serde(rename = "sourceUuid")]
+    pub source_uuid: String,
+    /// Source type (`obs_source_type`).
+    #[serde(rename = "sourceType")]
+    pub source_type: i64,
+    /// Input kind. Null when the source is not an input.
+    #[serde(rename = "inputKind", default, skip_serializing_if = "Option::is_none")]
+    pub input_kind: Option<String>,
+    /// Whether the source is a group. Null when it is not a scene.
+    #[serde(rename = "isGroup", default, skip_serializing_if = "Option::is_none")]
+    pub is_group: Option<bool>,
+}
+
+impl SceneItem {
+    /// Creates a value.
+    #[must_use]
+    pub fn new(
+        scene_item_id: i64,
+        scene_item_index: i64,
+        scene_item_enabled: bool,
+        scene_item_locked: bool,
+        scene_item_transform: SceneItemTransform,
+        scene_item_blend_mode: crate::blend_mode::BlendMode,
+        source_name: impl Into<String>,
+        source_uuid: impl Into<String>,
+        source_type: i64,
+    ) -> Self {
+        Self {
+            scene_item_id: scene_item_id,
+            scene_item_index: scene_item_index,
+            scene_item_enabled: scene_item_enabled,
+            scene_item_locked: scene_item_locked,
+            scene_item_transform: scene_item_transform,
+            scene_item_blend_mode: scene_item_blend_mode,
+            source_name: source_name.into(),
+            source_uuid: source_uuid.into(),
+            source_type: source_type,
+            input_kind: None,
+            is_group: None,
+        }
+    }
+    /// Sets `inputKind`.
+    #[must_use]
+    pub fn input_kind(mut self, value: impl Into<String>) -> Self {
+        self.input_kind = Some(value.into());
+        self
+    }
+    /// Sets `isGroup`.
+    #[must_use]
+    pub fn is_group(mut self, value: bool) -> Self {
+        self.is_group = Some(value);
+        self
     }
 }

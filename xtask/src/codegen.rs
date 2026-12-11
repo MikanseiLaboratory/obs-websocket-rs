@@ -940,7 +940,24 @@ fn override_fields(item: &StructDef) -> Vec<FieldIr> {
         .collect()
 }
 
+/// Fields whose wire type does not match the protocol.json type.
+///
+/// `sceneItemBlendMode` is declared as `Number`, but OBS 30 sends the enum name
+/// (`"OBS_BLEND_NORMAL"`) while older builds send the number. `BlendMode`
+/// accepts both.
+const SPECIAL_FIELDS: &[(&str, &str)] = &[(
+    "sceneItemBlendMode",
+    "crate::blend_mode::BlendMode",
+)];
+
 fn map_type(name: &str, value_type: &str, optional: bool) -> String {
+    if let Some((_, ty)) = SPECIAL_FIELDS.iter().find(|(field, _)| *field == name) {
+        return if optional {
+            format!("Option<{ty}>")
+        } else {
+            (*ty).to_string()
+        };
+    }
     let base = match value_type {
         "String" => "String",
         "Boolean" => "bool",

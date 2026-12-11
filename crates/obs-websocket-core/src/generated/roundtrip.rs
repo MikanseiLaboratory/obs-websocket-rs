@@ -121,7 +121,7 @@ fn sample_scene_item() -> SceneItem {
         scene_item_enabled: false,
         scene_item_locked: false,
         scene_item_transform: sample_scene_item_transform(),
-        scene_item_blend_mode: crate::blend_mode::BlendMode::Number(0),
+        scene_item_blend_mode: 0,
         source_name: "sample".to_string(),
         source_uuid: "sample".to_string(),
         source_type: 0,
@@ -421,6 +421,39 @@ fn roundtrip_input_volume_meter() {
     assert!(json.get("inputUuid").is_some());
     assert!(json.get("inputLevelsMul").is_some());
     let back: InputVolumeMeter = serde_json::from_value(json).unwrap();
+    assert_eq!(value, back);
+}
+
+fn sample_scene_item() -> SceneItem {
+    SceneItem {
+        scene_item_id: 0,
+        scene_item_index: 0,
+        scene_item_enabled: false,
+        scene_item_locked: false,
+        scene_item_transform: sample_scene_item_transform(),
+        scene_item_blend_mode: compile_error!("no sample for crate::blend_mode::BlendMode"),
+        source_name: "sample".to_string(),
+        source_uuid: "sample".to_string(),
+        source_type: 0,
+        input_kind: None,
+        is_group: None,
+    }
+}
+
+#[test]
+fn roundtrip_scene_item() {
+    let value = sample_scene_item();
+    let json = serde_json::to_value(&value).unwrap();
+    assert!(json.get("sceneItemId").is_some());
+    assert!(json.get("sceneItemIndex").is_some());
+    assert!(json.get("sceneItemEnabled").is_some());
+    assert!(json.get("sceneItemLocked").is_some());
+    assert!(json.get("sceneItemTransform").is_some());
+    assert!(json.get("sceneItemBlendMode").is_some());
+    assert!(json.get("sourceName").is_some());
+    assert!(json.get("sourceUuid").is_some());
+    assert!(json.get("sourceType").is_some());
+    let back: SceneItem = serde_json::from_value(json).unwrap();
     assert_eq!(value, back);
 }
 
