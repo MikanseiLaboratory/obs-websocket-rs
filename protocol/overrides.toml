@@ -253,5 +253,3 @@ fields = [
 "SceneListChanged.data.scenes" = "Vec<Scene>"
 "VendorEvent.data.eventData" = "serde_json::Value"
 "CustomEvent.data.eventData" = "serde_json::Value"
-
-[[struct]]
