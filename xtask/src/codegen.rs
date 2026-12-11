@@ -1067,7 +1067,7 @@ fn sample_expr(ty: &str, index: &Index<'_>) -> String {
         "bool" => "false".into(),
         "i64" => "0".into(),
         "f64" => "0.0".into(),
-        "serde_json::Value" => "serde_json::Value::Null".into(),
+        "serde_json::Value" => "serde_json::Value::Null".into(),`n        "crate::blend_mode::BlendMode" => "crate::blend_mode::BlendMode::Number(0)".into(),
         other if index.structs.contains_key(other) => format!("sample_{}()", snake(other)),
         other if index.aliases.contains_key(other) => {
             format!("<{other} as core::default::Default>::default()")
