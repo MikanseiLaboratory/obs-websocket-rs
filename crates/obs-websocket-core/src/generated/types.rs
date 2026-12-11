@@ -89,9 +89,9 @@ pub struct SceneItemTransform {
     /// Alignment bitflags (`obs_alignment`).
     #[serde(rename = "alignment")]
     pub alignment: i64,
-    /// Bounds type (`obs_bounds_type`).
+    /// Bounds type: the enum name on OBS 30, the numeric value on older builds.
     #[serde(rename = "boundsType")]
-    pub bounds_type: i64,
+    pub bounds_type: crate::enum_or_number::EnumOrNumber,
     /// Bounds alignment bitflags.
     #[serde(rename = "boundsAlignment")]
     pub bounds_alignment: i64,
@@ -132,7 +132,7 @@ impl SceneItemTransform {
         width: f64,
         height: f64,
         alignment: i64,
-        bounds_type: i64,
+        bounds_type: crate::enum_or_number::EnumOrNumber,
         bounds_alignment: i64,
         bounds_width: f64,
         bounds_height: f64,
@@ -424,16 +424,16 @@ pub struct SceneItem {
     pub scene_item_transform: SceneItemTransform,
     /// Blend mode: the enum name on OBS 30, the numeric value on older builds.
     #[serde(rename = "sceneItemBlendMode")]
-    pub scene_item_blend_mode: crate::blend_mode::BlendMode,
+    pub scene_item_blend_mode: crate::enum_or_number::EnumOrNumber,
     /// Name of the underlying source.
     #[serde(rename = "sourceName")]
     pub source_name: String,
     /// UUID of the underlying source.
     #[serde(rename = "sourceUuid")]
     pub source_uuid: String,
-    /// Source type (`obs_source_type`).
+    /// Source type: the enum name on OBS 30, the numeric value on older builds.
     #[serde(rename = "sourceType")]
-    pub source_type: i64,
+    pub source_type: crate::enum_or_number::EnumOrNumber,
     /// Input kind. Null when the source is not an input.
     #[serde(rename = "inputKind", default, skip_serializing_if = "Option::is_none")]
     pub input_kind: Option<String>,
@@ -451,10 +451,10 @@ impl SceneItem {
         scene_item_enabled: bool,
         scene_item_locked: bool,
         scene_item_transform: SceneItemTransform,
-        scene_item_blend_mode: crate::blend_mode::BlendMode,
+        scene_item_blend_mode: crate::enum_or_number::EnumOrNumber,
         source_name: impl Into<String>,
         source_uuid: impl Into<String>,
-        source_type: i64,
+        source_type: crate::enum_or_number::EnumOrNumber,
     ) -> Self {
         Self {
             scene_item_id: scene_item_id,
