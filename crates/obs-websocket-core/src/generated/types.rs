@@ -424,7 +424,7 @@ pub struct SceneItem {
     pub scene_item_transform: SceneItemTransform,
     /// Blending mode (`obs_blending_type`).
     #[serde(rename = "sceneItemBlendMode")]
-    pub scene_item_blend_mode: i64,
+    pub scene_item_blend_mode: crate::blend_mode::BlendMode,
     /// Name of the underlying source.
     #[serde(rename = "sourceName")]
     pub source_name: String,
@@ -451,7 +451,7 @@ impl SceneItem {
         scene_item_enabled: bool,
         scene_item_locked: bool,
         scene_item_transform: SceneItemTransform,
-        scene_item_blend_mode: i64,
+        scene_item_blend_mode: crate::blend_mode::BlendMode,
         source_name: impl Into<String>,
         source_uuid: impl Into<String>,
         source_type: i64,
